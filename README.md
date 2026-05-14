@@ -6,9 +6,9 @@ PressReader Lookup is a local Chrome/Chromium extension for people who already h
 
 ## Demo
 
-<video src="./demo.mov" controls width="720"></video>
+![PressReader Lookup demo](./demo.gif)
 
-If the embedded video does not play on your browser, open [demo.mov](./demo.mov).
+If the animation does not play on your browser, open [demo.mov](./demo.mov).
 
 ## What It Does
 
