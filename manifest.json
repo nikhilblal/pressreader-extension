@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PressReader Lookup",
+  "version": "1.0.0",
+  "description": "Search PressReader for the current article headline without sending the original article URL.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Search article in PressReader"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pressreader.com/*",
+        "https://www.pressreader.com/*"
+      ],
+      "js": [
+        "gate.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
