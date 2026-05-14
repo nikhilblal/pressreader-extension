@@ -2,62 +2,38 @@
 
 One-click PressReader search for online news articles.
 
-This Chrome/Chromium extension:
+PressReader Lookup is a local Chrome/Chromium extension for people who already have PressReader access through a public library, university, or institution. Open a news article, click the extension button, and it searches PressReader for the article title.
 
-- extracts the current article headline
-- cleans publisher suffixes
-- opens PressReader search automatically
-- closes recurring PressReader access popups
+## Demo
 
-Designed for library-card-based PressReader access workflows.
+<video src="./demo.mov" controls width="720"></video>
 
-## Features
+If the embedded video does not play on your browser, open [demo.mov](./demo.mov).
 
-- One-click "Open in PressReader"
-- Smart title extraction from:
-  - `og:title`
-  - `twitter:title`
-  - `citation_title`
-  - `h1`
-  - `document.title`
-- Cleans noisy suffixes like:
-  - `| The Economist`
-  - ` - NYTimes`
-  - ` — Financial Times`
-- Automatically closes recurring PressReader access popups on the search page
-- Minimal permissions
-- No analytics
-- No tracking
-- No external services
+## What It Does
 
-## Important: Library Login Required
+- Reads the headline from the article page.
+- Removes common publisher suffixes like `| The Economist` or ` - NYTimes`.
+- Opens PressReader search with the cleaned headline.
+- Closes PressReader's recurring access popup so you stay on the search page.
 
-This extension assumes you already have working PressReader access through your public library or institution.
+No tracking, analytics, external APIs, or remote code.
 
-Before using the extension:
+## Library Login Required
+
+This extension does not bypass authentication. It assumes your PressReader library access already works.
+
+Before using it:
 
 1. Open PressReader manually.
-2. Click **Sign In**.
-3. Click **Libraries & Groups**.
-4. Select your library.
-5. Log in with your library card and PIN.
-6. Confirm you can read articles normally.
+2. Sign in through **Libraries & Groups**.
+3. Choose your library or institution.
+4. Log in with your library card and PIN.
+5. Confirm you can read articles normally.
 
-PressReader library sessions often expire every 48 hours to 30 days depending on the library system. If the extension suddenly stops working, re-authenticating through your library usually fixes it.
+If the extension stops working later, your PressReader library session may have expired. Sign in through your library again and retry.
 
-Many users already have valid library cards saved inside:
-
-- Libby
-- OverDrive
-- local library apps
-
-Those same library cards typically work with PressReader.
-
-The extension does not bypass authentication. It only automates navigation and a repetitive popup close click.
-
-## Installation
-
-### Load Unpacked Extension
+## Install
 
 ```bash
 git clone git@github.com:nikhilblal/pressreader-extension.git
@@ -66,40 +42,24 @@ cd pressreader-extension
 
 Then:
 
-1. Open Chrome, Brave, Edge, or another Chromium browser.
-2. Navigate to:
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked**.
+4. Select this project folder.
+5. Pin **PressReader Lookup** to your toolbar.
 
-```text
-chrome://extensions
-```
+Works in Chrome, Brave, Edge, and other Chromium browsers.
 
-3. Enable:
-
-```text
-Developer mode
-```
-
-4. Click:
-
-```text
-Load unpacked
-```
-
-5. Select the project folder.
-6. Pin the extension to the toolbar.
-
-## Usage
+## Use
 
 1. Open a news article.
-2. Click the extension button.
-3. PressReader search opens automatically with the cleaned title.
-4. If PressReader shows its recurring access popup, the extension closes it and leaves you on the search page.
+2. Click the PressReader Lookup toolbar button.
+3. A PressReader search tab opens automatically.
+4. If PressReader shows its recurring popup, the extension closes it.
 
 ## Supported Sites
 
-Works especially well on modern news sites that expose article titles through OpenGraph, Twitter Card, citation metadata, or a clear `h1`.
-
-Examples:
+It should work on most news sites that publish normal headline metadata, including:
 
 - The Economist
 - New York Times
@@ -107,75 +67,29 @@ Examples:
 - The Guardian
 - Wall Street Journal
 
-Search quality depends on whether PressReader indexes the matching print article title.
+Search quality depends on whether PressReader indexes the matching article title.
 
 ## Permissions
 
-| Permission | Purpose |
+| Permission | Why it is needed |
 | --- | --- |
-| `activeTab` | Temporarily read the clicked article page title |
-| `scripting` | Inject the title extractor after clicking the toolbar button |
+| `activeTab` | Reads the headline from the page you clicked on |
+| `scripting` | Runs the headline reader and PressReader popup closer |
 
-The extension does not request the broad `tabs` permission. Chrome allows extensions to open a tab with `chrome.tabs.create()` without that permission.
-
-No browsing history collection. No telemetry. No remote code.
-
-## How It Works
-
-1. Extract the article title using the best available metadata.
-2. Clean publisher suffixes after separators like `|`, ` - `, ` – `, and ` — `.
-3. Open:
-
-```text
-https://www.pressreader.com/search?query=<encoded title>
-```
-
-4. On PressReader search pages, poll briefly for the popup close link:
-
-```html
-<a href="javascript:void(0);" class="alert-close" data-bind="click: $data.close">
-  <span>Close</span>
-</a>
-```
-
-5. Click the close link once, keeping the browser on the search results page.
-
-## Known Limitations
-
-- PressReader occasionally changes frontend markup.
-- Library sessions periodically expire.
-- Some publishers use different print vs. web headlines.
-- Search quality depends on PressReader indexing.
+The extension does not request broad browsing-history access.
 
 ## Debugging
 
-Open:
-
-```text
-chrome://extensions
-```
-
-Then:
-
-1. Enable Developer Mode.
-2. Open the extension service worker logs for title extraction logs.
-3. Open DevTools on the PressReader tab for popup close logs.
-
-Debug logging is disabled by default. To enable it, change `DEBUG` to `true` in:
+Debug logging is off by default. To enable it, change `DEBUG` to `true` in:
 
 - `background.js`
 - `gate.js`
 
-Useful logs include:
+Then inspect:
 
-- extracted title
-- cleaned title
-- search URL
-- popup close link detected
-- popup close link clicked
+- the extension service worker logs for headline extraction
+- the PressReader tab console for popup close behavior
 
 ## Disclaimer
 
-This project is an automation convenience tool for legitimate PressReader users and library-access workflows.
-
-It does not bypass authentication, scrape protected content, or modify PressReader services.
+This is a convenience tool for legitimate PressReader users and library-access workflows. It does not scrape protected content, bypass authentication, or modify PressReader services.
